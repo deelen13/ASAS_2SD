@@ -1389,185 +1389,226 @@ X("sci",1,0,["Anna wears a plastic raincoat in the rain. How does it keep her dr
 }
 {{
 const I=(q,a,exp)=>({t:"isi",q,a:[].concat(a),exp}),C=(q,pairs,exp)=>({t:"cocok",q,pairs,exp});
-DATA.sun={name:"B. Sunda",day:"Selasa",title:"Basa Sunda: Kalimah Panitah, Pangajak, jeung Panyarék",levels:[[],[],[]]};
-const KAMUS=`<h3>Kamus leutik (kosakata penting)</h3><table><tr><th>Basa Sunda</th><th>Artinya</th></tr>
-<tr><td>runtah</td><td>sampah</td></tr><tr><td>tempat runtah</td><td>tempat sampah</td></tr><tr><td>panto</td><td>pintu</td></tr><tr><td>jandéla</td><td>jendela</td></tr><tr><td>nyapu</td><td>menyapu</td></tr><tr><td>miceun</td><td>membuang</td></tr><tr><td>ngumbah</td><td>mencuci</td></tr><tr><td>leungeun</td><td>tangan</td></tr><tr><td>sikat huntu</td><td>gosok gigi</td></tr><tr><td>diajar</td><td>belajar</td></tr><tr><td>ulin</td><td>bermain</td></tr><tr><td>saré</td><td>tidur</td></tr><tr><td>dahar (loma) / tuang (lemes)</td><td>makan</td></tr><tr><td>indung / ibu</td><td>ibu</td></tr><tr><td>bapa</td><td>ayah</td></tr><tr><td>lanceuk</td><td>kakak</td></tr><tr><td>adi</td><td>adik</td></tr><tr><td>babaturan</td><td>teman</td></tr><tr><td>sakola</td><td>sekolah</td></tr><tr><td>imah</td><td>rumah</td></tr><tr><td>buku</td><td>buku</td></tr><tr><td>ceurik</td><td>menangis</td></tr><tr><td>gelut</td><td>berkelahi</td></tr><tr><td>tatangkalan</td><td>pepohonan</td></tr></table>`;
+const BC=(j,t)=>`<div class="bacaan"><b>${j}</b><br>${t}</div>`;
+const tab=(rows,h)=>`<table><tr><th>${h[0]}</th><th>${h[1]}</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>`;
+DATA.sun={name:"B. Sunda",day:"Selasa",title:"Diajar Basa Sunda Kelas 2",levels:[[],[],[]]};
+/* bacaan */
+const pohoan=BC("Pohoan","Bani budak bageur, pinter, jeung wantér. Di kelas dua, Bani kapilih jadi KM. Manéhna mingpin baris, ngucapkeun salam, jeung mingpin maca do'a. Bani hormat ka guru, soméah ka babaturan, jeung resep mantuan.<br>Sanggeus olahraga, Wawan ceurik bari ambek-ambekan. Duit keur ongkos balik teu kapanggih. Bani ngajurung Wawan sangkan tenang, tuluy mantuan néanganana dina tas. Tétéla duitna aya dina saku calana olahraga. Wawan tungkul lantaran éra.");
+const soeh=BC("Buku Gambar Soéh","Néni indit ka sakola bari baeud. Biasana manéhna jigrah jeung resep ngobrol jeung Bani sapanjang jalan, tapi poé éta jempe. Bani surti kana kaayaan lanceukna. Peuting saméméhna, waktu Néni keur mérésan buku, Déni keukeuh hayang ningali buku gambar Néni. Jilidna soéh. Néni ambek.<br>Balik ti sakola, Néni dipapag ku Déni di lawang imah. Déni nyekel buku gambar anyar. Bu Wati ngagaleuh buku pikeun ngagantian buku Néni. Néni seuri, tuluy ngaléng adina ku leungeunna. Néni geus ngahampura.");
+const liza=BC("Sapatu Liza","Liza balik ti sakola maké sapatu nu baseuh jeung pinuh ku leutak. Manéhna ngaliwatan gang nu kakeueum cai satutasna banjir. Waktu dikumbah, sol sapatuna leupas. Peutingna, Liza teu bisa saré lantaran hariwang. Indung Liza manggihan sapatu lanceukna. Ukuranna leuwih gedé, tapi bisa dipaké maké kaos kaki nu kandel. Liza bungah, sarta janji rék leuwih rajin nabung.");
+const dahar=BC("Kadaharan jeung Kaséhatan Awak","Miara kaséhatan awak téh kawajiban unggal jalma. Pilih kadaharan nu ngeunah, beresih, jeung mangpaat. Kadaharan nu teu ditutupan bisa kakebulan jeung kaeunteupan laleur. Bubuahan jeung lalab-lalaban nu didahar atah kudu dikumbah heula. Saméméh barangdahar, kumbah leungeun nepi ka beresih. Jajan nu kurang beresih bisa ngabalukarkeun nyeri beuteung.");
+const guru=BC("Ibu Guru Teu Damang","Ibu guru teu sumping ka sakola salila dua poé. Ibu Kepala Sakola ngabéjaan yén ibu guru keur gering. Pasosoré, Bani, Lia, jeung Yani ngalayad ka bumi ibu guru dibarengan mamahna Lia. Ibu guru katarajang tipés sarta kudu reureuh. Mamahna Lia nyieun bubur lemu. Sora ibu guru masih haroshos, tapi geus tiasa tuang.");
+const hujan=BC("Huhujanan","Waktu Bani balik ti sakola, ujug-ujug turun hujan gedé. Bani muka payung. Di jalan, Bani manggihan Wandi nu geus baseuh lantaran payungna tinggaleun di sakola. Bani ngajak Wandi leumpang babarengan maké payungna. Awak Wandi ngahodhod lantaran kabulusan. Isukna Wandi teu bisa sakola lantaran muriang. Harita aya ulangan, jadi Wandi kudu milu ulangan susulan.");
+const indit=BC("Indit ka Sakola","Bani indit ka sakola bareng jeung Néni, lanceukna, unggal isuk. Di jalan loba kendaraan. Maranéhna leumpang di trotoar tur meuntas kalawan ati-ati. Bani biasa ditulungan ku tukang parkir nu geus dipikawanoh. Bani tara ménta tulung ka jalma nu teu wawuh. Lamun rék meuntas, maranéhna henteu rusuh. Ti waktu di TK, Bani kungsi diajar camejasa, nyaéta cara meuntas jalan supaya aman.");
+const peunteun=BC("Peunteun Ulangan","Nina, Wawan, jeung Bani sakelas di kelas dua. Maranéhna sosobatan ti mimiti asup sakola. Nina jeung Wawan saruhud diajar sarta sok ngalakukeun tugas ti guru. Minggu kamari, ibu guru ngabagikeun hasil ulangan. Nina jeung Wawan meunang peunteun hadé sarta dipuji. Babaturanana ngarasa reueus jeung jangji rék diajar leuwih getol.");
+const sapedah=BC("Labuh tina Sapédah","Maman biasa naék sapédah ka sakola. Manéhna diajar naék sapédah waktu libur sakola. Hiji poé Maman buru-buru balik lantaran rék maén bal. Manéhna ngagancangkeun sapédah jeung teu merhatikeun jalan. Ban hareup kagéléng ku batu, sapédah tiguling. Maman labuh jeung sukuna nyeri. Bani jeung Soléh nulungan Maman. Salman nungtun sapédahna nu ruksak. Maman jangji rék leuwih ati-ati.");
+const mini=BC("Si Mini","Si Mini ucing kukutan Néni. Baheula Néni manggihan éta ucing leutik di sisi solokan hareupeun imah. Awakna kabulusan, kawasna tigebrus kana cai. Ku Néni, Si Mini diberesihan tuluy diparaban. Unggal poé Néni getén ngurus Si Mini. Lila-lila Si Mini jadi lingsig. Buluna hérang jeung paripolahna lucu. Nu geus wawuh sok datang deui lantaran nineung.");
+const RASA=[["gumbira, atoh","gembira, senang"],["sedih, ceurik","sedih, menangis"],["bingung, sieun","bingung, takut"],["ambek, keuheul","marah, kesal"],["pundung, éra","merajuk, malu"],["reuwas, tengtrem","terkejut, tenang"]];
 BAB.sun=[
-{judul:"Bab 1: Kalimah Panitah (kalimat perintah)",
-isi:`<p class="small">Bagian Basa Sunda disusun dari batasan materi ASAS I (kalimah panitah, pangajak, panyarék) dan kosakata yang umum dipakai di kelas 2.</p>
-<h3>A. Naon ari kalimah panitah?</h3>
-<p><b>Kalimah panitah</b> nyaéta kalimah anu eusina <b>maréntah</b> atawa <b>nitah</b> batur sangkan ngalakukeun hiji pagawéan.</p>
-<p>Dalam bahasa Indonesia: <b>kalimat perintah</b>, yaitu kalimat yang menyuruh orang lain melakukan sesuatu.</p>
-<h3>B. Ciri-cirina</h3>
-<ul><li>Eusina nitah atawa ménta dipigawé (isinya menyuruh).</li><li>Sering maké kecap anu ahirna <b>-keun</b> atawa <b>-an</b>: <i>beresk<b>eun</b>, piceun, tutup<b>an</b>, bersih<b>an</b></i>.</li><li>Sok maké kecap <b>mangga</b> (silakan, sopan), <b>cing</b> / <b>cik</b> (coba), <b>sok</b> / <b>pék</b> (silakan, ayo kerjakan), <b>tulung</b> (tolong).</li><li>Ditungtungan ku <b>tanda seru (!)</b>.</li></ul>
-<h3>C. Conto kalimah panitah</h3>
-<table><tr><th>Basa Sunda</th><th>Artinya</th></tr>
-<tr><td>Piceun runtahna ka tempat runtah!</td><td>Buang sampahnya ke tempat sampah!</td></tr>
-<tr><td>Tutupkeun pantona!</td><td>Tutupkan pintunya!</td></tr>
-<tr><td>Bukakeun jandélana!</td><td>Bukakan jendelanya!</td></tr>
-<tr><td>Beresan buku-bukuna!</td><td>Rapikan buku-bukunya!</td></tr>
-<tr><td>Kumbah heula leungeunna saméméh dahar!</td><td>Cuci dulu tangannya sebelum makan!</td></tr>
-<tr><td>Mangga linggih!</td><td>Silakan duduk! (sopan)</td></tr>
-<tr><td>Cing baca ieu buku!</td><td>Coba baca buku ini!</td></tr>
-<tr><td>Tulung candakkeun buku di luhur méja!</td><td>Tolong ambilkan buku di atas meja!</td></tr></table>
-<h3>D. Sopan santun</h3>
-<p>Ka kolot (orang tua) atawa guru, urang ulah nitah kasar. Pakéna kecap <b>tulung</b> atawa <b>punten</b> jeung basa anu lemes. Contona: <i>Punten Bu, tulung bantosan abdi.</i> (Maaf Bu, tolong bantu saya.)</p>
-${KAMUS}`,
-penting:["Kalimah panitah = kalimat perintah (menyuruh).","Ciri: kecap -keun / -an, mangga, cing, sok, tulung, tanda seru (!).","Piceun runtah = buang sampah. Tutupkeun panto = tutupkan pintu.","Mangga = silakan (sopan). Tulung = tolong."],
-sim:[["Kalimah panitah nyaéta kalimah anu eusina ....",["nitah / marentah","ngajak","nyarék"],"Kalimah panitah = kalimat perintah, isinya menyuruh."],
-["<i>Piceun runtahna ka tempat runtah!</i> Artinya ....",["Buang sampahnya ke tempat sampah!","Ayo bermain ke taman!","Jangan membuang sampah!"],"piceun = buang, runtah = sampah."],
-["Tanda baca di tungtung (akhir) kalimah panitah nyaéta ....",["tanda seru (!)","tanda tanya (?)","koma (,)"],"Kalimah panitah ditutup tanda seru."]],
+{judul:"Pangajaran 1: Kunaon? (rasa, sabab-akibat, huruf kapital)",
+isi:`<h3>A. Rupa-rupa rasa (perasaan)</h3><p>Rasa bisa katitén tina <b>pasemon</b>, nyaéta paroman beungeut (raut wajah).</p>${tab(RASA,["Kecap Sunda","Hartina"])}
+<h3>B. Bacaan pondok</h3>${pohoan}<p><b>Inti carita:</b> Bani téh KM nu bageur. Wawan ceurik lantaran duitna teu kapanggih. Bani mantuan néangan. Duitna aya dina saku calana olahraga, Wawan éra.</p>
+${soeh}<p><b>Inti carita:</b> Néni baeud lantaran buku gambarna soéh ku Déni. Bu Wati ngagaleuh buku anyar. Néni ngahampura Déni. Duduluran kudu <b>akur (alakur)</b>.</p>
+${liza}
+<h3>C. Kecap anyar</h3>${tab([["leutak, cileuncang","lumpur, genangan air hujan"],["kukulisikan","gelisah saat berbaring"],["sereg, logor","sempit, longgar"],["lungsé, pasemon","lemas, raut muka"],["alum, marahmay","muram, cerah karena gembira"],["baeud","cemberut"],["jigrah","gembira"],["surti","mengerti (peka)"],["keukeuh","bersikeras"],["soéh","sobek"],["ngaléng","merangkul"],["mapagkeun","menyambut"],["alakur","rukun"],["ngagaleuh","membeli (lemes)"]],["Kecap","Hartina"])}
+<h3>D. Sabab jeung akibat</h3><p><b>Sabab</b> = alesan (kenapa). <b>Akibat</b> = naon nu kajadian. Kecap <b>lantaran</b> = karena.</p><ul><li>Wawan ceurik <b>lantaran</b> duitna teu kapanggih.</li><li>Néni ambek <b>lantaran</b> buku gambarna soéh.</li></ul>
+<h3>E. Huruf kapital jeung tanda titik</h3><p>Huruf kapital dipaké dina <b>awal kalimah</b>, <b>ngaran jalma</b>, jeung <b>ngaran tempat</b>. Kalimah béja ditungtungan ku <b>tanda titik (.)</b>.</p><p><i>di kelas bani aya murid anyar asalna ti jakarta</i> → <b>Di kelas Bani aya murid anyar asalna ti Jakarta.</b></p>`,
+penting:["gumbira/atoh = senang, ceurik = menangis, ambek/keuheul = marah, pundung = merajuk, éra = malu, reuwas = terkejut, tengtrem = tenang.","Pasemon = raut wajah.","Néni baeud (cemberut) lantaran buku gambarna soéh. Bu Wati ngagaleuh buku anyar.","Lantaran = karena (sabab).","Huruf kapital: awal kalimah, ngaran jalma, ngaran tempat. Tungtung kalimah: titik."],
+sim:[["Kecap <b>gumbira</b> hartina ....",["gembira","marah","takut"],"gumbira = gembira, senang."],
+[soeh+"Néni indit ka sakola bari kumaha?",["baeud","ceurik","ambek"],"Néni indit ka sakola bari baeud (cemberut)."],
+["Tulisan nu bener nyaéta ....",["Aki Koko asli urang Bandung.","aki koko asli urang bandung","Aki koko asli urang bandung."],"Awal kalimah, ngaran jalma (Koko), jeung ngaran tempat (Bandung) maké huruf kapital."]],
 lat:[
-["Kalimah panitah dalam bahasa Indonesia disebut kalimat ....",["perintah","ajakan","larangan"],"Panitah = perintah."],
-["Ieu di handap anu kaasup kalimah panitah nyaéta ....",["Tutupkeun pantona!","Hayu urang ulin!","Ulah gelut!"],"Tutupkeun = tutupkan, isinya menyuruh."],
-["<i>Bukakeun jandélana!</i> Artinya ....",["Bukakan jendelanya!","Tutup pintunya!","Bersihkan kelasnya!"],"bukakeun = bukakan, jandéla = jendela."],
-["<i>Kumbah heula leungeunna saméméh dahar!</i> Artinya ....",["Cuci dulu tangannya sebelum makan!","Makan dulu sebelum mandi!","Jangan makan sambil bermain!"],"kumbah = cuci, leungeun = tangan, dahar = makan."],
-["Kecap <b>mangga</b> hartina ....",["silakan","jangan","ayo"],"mangga = silakan, dipakai supaya sopan."],
-["Kecap <b>tulung</b> hartina ....",["tolong","maaf","terima kasih"],"tulung = tolong."],
-["<i>Cing baca ieu buku!</i> Kecap <b>cing</b> hartina ....",["coba","jangan","ayo"],"cing / cik = coba."],
-["Bu Guru nitah murid nyapu kelas. Kalimah anu merenah nyaéta ....",["Barudak, sapuan kelasna!","Barudak, ulah nyapu!","Hayu urang ulin!"],"Menyuruh menyapu = kalimah panitah: sapuan kelasna!"],
-["Bahasa Sunda dari <b>sampah</b> nyaéta ....",["runtah","panto","imah"],"sampah = runtah."],
-["Bahasa Sunda dari <b>pintu</b> nyaéta ....",["panto","jandéla","méja"],"pintu = panto, jendela = jandéla."],
-["Bahasa Sunda dari <b>tangan</b> nyaéta ....",["leungeun","suku","sirah"],"tangan = leungeun, kaki = suku, kepala = sirah."],
-["<i>Beresan buku-bukuna!</i> Artinya ....",["Rapikan buku-bukunya!","Bacakan bukunya!","Jangan merobek buku!"],"beresan = rapikan."],
-["Upama nitah ka kolot, urang kudu maké basa anu ....",["sopan / lemes","kasar","ngagorowok"],"Ke orang tua atau guru, menyuruh dengan sopan, pakai tulung atau punten."],
-["Kalimah panitah anu sopan ka Ibu Guru nyaéta ....",["Punten Bu, tulung bantosan abdi.","Bu, bantuan ku Ibu!","Ibu, gancang!"],"Pakai punten dan tulung supaya sopan."],
-["Kecap <b>piceun</b> hartina ....",["buang","ambil","simpan"],"piceun = buang."],
-I("Lengkapi: ... runtahna ka tempat runtah! (buang)",["piceun"],"piceun = buang."),
-I("Bahasa Indonesia dari <b>panto</b> adalah ....",["pintu"],"panto = pintu."),
-C("Cocokkan kalimah panitah jeung hartina!",[["Tutupkeun pantona!","Tutupkan pintunya!"],["Mangga linggih!","Silakan duduk!"],["Piceun runtahna!","Buang sampahnya!"],["Sapuan kelasna!","Sapu kelasnya!"]],"Semua kalimat ini menyuruh."),
-C("Cocokkan kecap jeung hartina!",[["mangga","silakan"],["tulung","tolong"],["cing","coba"],["runtah","sampah"]],"Kata-kata penting di kalimah panitah."),
-["Kalimah <i>Tulung candakkeun buku di luhur méja!</i> kaasup kalimah ....",["panitah","pangajak","panyarék"],"Isinya meminta diambilkan buku, jadi kalimah panitah."]
+["Kecap <b>ceurik</b> hartina ....",["menangis","tertawa","tidur"],"ceurik = menangis."],
+["Kecap <b>reuwas</b> hartina ....",["terkejut","tenang","gembira"],"reuwas = terkejut, kaget."],
+["Kecap <b>pundung</b> hartina ....",["merajuk","senang","berani"],"pundung = merajuk (ngambek)."],
+["Rasa nu katitén tina paroman beungeut disebut ....",["pasemon","pasipatan","paguneman"],"Pasemon = raut wajah."],
+["Susi ____ lantaran labuh. Sukuna kabeulit ku karét.",["ceurik","gumbira","atoh"],"Labuh tur nyeri, jadi ceurik."],
+["Mang Didi ____ lantaran aya sora ban mobil bitu.",["reuwas","tengtrem","atoh"],"Sora ban bitu ngareuwaskeun (mengagetkan)."],
+["Wandi ____ ku babaturan lantaran kabeurangan.",["éra","atoh","tengtrem"],"Kabeurangan (kesiangan) matak éra (malu)."],
+["Lamun akur jeung babaturan tangtu matak ____.",["tengtrem","ambek","reuwas"],"Akur matak tengtrem (tenang, damai)."],
+[pohoan+"Naon kalungguhan Bani di kelas dua?",["KM (ketua murid)","bendahara","guru"],"Bani kapilih jadi KM."],
+[pohoan+"Naha Wawan ceurik?",["duit keur ongkos balik teu kapanggih","dicarékan guru","labuh di lapang"],"Duitna teu kapanggih."],
+[pohoan+"Di mana duit Wawan kapanggih?",["dina saku calana olahraga","dina tas Bani","di kantin"],"Tétéla aya dina saku calana olahraga."],
+[soeh+"Harti kecap <b>surti</b> nyaéta ....",["ngarti","nyaah","bingung"],"Surti = ngarti (peka)."],
+[soeh+"Bagian buku naon nu soéh?",["jilidna","eusina","bungkusna"],"Jilidna soéh (sampulnya sobek)."],
+[soeh+"Naon nu dipigawé ku Néni ka adina waktu asup ka imah?",["ngaléng","ngakeup","nungtun"],"Néni ngaléng (merangkul) adina ku leungeunna."],
+[soeh+"Kumaha sikep sadulur nu ditémbongkeun dina ahir carita?",["alakur (rukun)","arogo","arapét"],"Néni ngahampura Déni, jadi alakur."],
+[liza+"Sapatu Liza kotor ku ....",["leutak","keusik","cai hujan"],"Sapatuna pinuh ku leutak (lumpur)."],
+[liza+"Naha Liza teu bisa saré?",["hariwang teu boga sapatu","lapar","gering"],"Liza hariwang teu boga sapatu keur ka sakola."],
+I("Tulis deui nu bener: <i>néni keur nulis surat di kamar</i>",["Néni keur nulis surat di kamar.","Neni keur nulis surat di kamar."],"Awal kalimah jeung ngaran jalma (Néni) kapital, tungtungna titik."),
+I("Wawan ceurik <b>lantaran</b> duitna leungit. Kecap <b>lantaran</b> hartina ....",["karena","sebab"],"Lantaran = karena."),
+C("Cocokkeun kecap jeung hartina!",[["gumbira","senang"],["ambek","marah"],["sieun","takut"],["tengtrem","tenang"],["éra","malu"]],"Kecap rasa."),
+C("Cocokkeun kecap tina bacaan jeung hartina!",[["baeud","cemberut"],["soéh","sobek"],["keukeuh","bersikeras"],["leutak","lumpur"]],"Kecap anyar dina bacaan."),
+["Tulisan nu bener nyaéta ....",["Kamari Pa Ahmad angkat ka Garut.","kamari pa ahmad angkat ka garut.","Kamari pa ahmad angkat ka Garut"],"Ngaran jalma jeung ngaran tempat maké huruf kapital, tungtungna titik."]
 ]},
-{judul:"Bab 2: Kalimah Pangajak (kalimat ajakan)",
-isi:`<h3>A. Naon ari kalimah pangajak?</h3>
-<p><b>Kalimah pangajak</b> nyaéta kalimah anu eusina <b>ngajak</b> batur sangkan babarengan ngalakukeun hiji pagawéan.</p>
-<p>Dalam bahasa Indonesia: <b>kalimat ajakan</b>. Bedanya dengan kalimah panitah: kalau <b>ngajak</b>, kita ikut melakukannya <b>bersama-sama</b>.</p>
-<h3>B. Ciri-cirina</h3>
-<ul><li>Maké kecap <b>hayu</b>, <b>hayu urang</b>, <b>yu</b>, atawa <b>mangga urang</b> (sopan).</li><li>Sering aya kecap <b>urang</b> (kita) atawa <b>babarengan</b> (bersama-sama).</li><li>Ditungtungan ku <b>tanda seru (!)</b>.</li></ul>
-<h3>C. Conto kalimah pangajak</h3>
-<table><tr><th>Basa Sunda</th><th>Artinya</th></tr>
-<tr><td>Hayu urang diajar babarengan!</td><td>Ayo kita belajar bersama!</td></tr>
-<tr><td>Hayu urang ulin ka buruan!</td><td>Ayo kita bermain ke halaman!</td></tr>
-<tr><td>Hayu urang ngabersihan kelas!</td><td>Ayo kita membersihkan kelas!</td></tr>
-<tr><td>Hayu urang solat berjamaah!</td><td>Ayo kita shalat berjamaah!</td></tr>
-<tr><td>Yu, urang ka perpustakaan!</td><td>Yuk, kita ke perpustakaan!</td></tr>
-<tr><td>Mangga urang tuang heula!</td><td>Mari kita makan dulu! (sopan)</td></tr>
-<tr><td>Hayu urang miceun runtah kana tempatna!</td><td>Ayo kita membuang sampah pada tempatnya!</td></tr>
-<tr><td>Hayu urang melak tatangkalan!</td><td>Ayo kita menanam pepohonan!</td></tr></table>
-<h3>D. Ngabédakeun</h3>
-<table><tr><th>Kalimah</th><th>Ciri</th><th>Conto</th></tr>
-<tr><td>Panitah</td><td>nitah (menyuruh)</td><td>Sapuan kelasna!</td></tr>
-<tr><td>Pangajak</td><td>hayu urang (mengajak)</td><td>Hayu urang nyapu kelas!</td></tr></table>
-<h3>E. Ngajawab ajakan</h3>
-<p>Upama satuju: <i>Hayu!</i> atawa <i>Mangga!</i> Upama teu bisa, jawab ku sopan: <i>Punten, abdi teu tiasa.</i> (Maaf, saya tidak bisa.)</p>
-${KAMUS}`,
-penting:["Kalimah pangajak = kalimat ajakan.","Ciri: hayu, hayu urang, yu, mangga urang, tanda seru (!).","urang = kita, babarengan = bersama-sama.","Hayu urang diajar babarengan! = Ayo kita belajar bersama!"],
-sim:[["Kalimah pangajak nyaéta kalimah anu eusina ....",["ngajak","nitah","nyarék"],"Pangajak = mengajak."],
-["Kecap anu sok dipaké dina kalimah pangajak nyaéta ....",["hayu","ulah","piceun"],"Hayu = ayo. Ulah dipakai untuk melarang."],
-["<i>Hayu urang diajar babarengan!</i> Artinya ....",["Ayo kita belajar bersama!","Jangan bermain!","Tutup bukunya!"],"hayu urang = ayo kita, diajar = belajar."]],
+{judul:"Pangajaran 2: Salawasna Séhat (kecap pananya, jejer)",
+isi:`<h3>A. Kabiasaan hirup séhat</h3><ul><li>Mandi isuk-isuk jeung pasosoré.</li><li>Ngumbah leungeun saméméh barangdahar.</li><li>Sasarap (sarapan) saméméh indit ka sakola.</li><li>Olahraga, cukup saré, ngatur waktu ulin jeung reureuh.</li><li>Nutupan irung lamun beresin, maké masker lamun teu séhat.</li><li>Ulah jajan sagawayah (sembarangan), ulah huhujanan.</li></ul>
+${dahar}<p><b>Inti:</b> pilih kadaharan nu beresih tur mangpaat, kadaharan kudu <b>ditutupan/dituruban</b>, bubuahan dikumbah heula, kumbah leungeun saméméh dahar.</p>
+${guru}${hujan}
+<h3>B. Kecap anyar</h3>${tab([["nyuluran","menggantikan tugas"],["ngawulang","mengajar"],["ngalayad","menjenguk"],["katarajang","terkena penyakit"],["panyawat","penyakit"],["sagawayah","sembarangan"],["bubur lemu","bubur tepung beras"],["haroshos","suara serak"],["muriang","demam"],["kabulusan","basah kuyup"],["ngahodhod","menggigil"],["ceudeum","mendung"],["getén","telaten"],["nyinglar","menghindari"],["reureuh","istirahat"]],["Kecap","Hartina"])}
+<h3>C. Kecap pananya (kata tanya)</h3>${tab([["Saha","menanyakan orang"],["Di mana","menanyakan tempat"],["Ku naon / Naha","menanyakan sebab"],["Iraha","menanyakan waktu"],["Kumaha","menanyakan cara atau keadaan"],["Naon","menanyakan benda/hal"]],["Kecap pananya","Gunana"])}<p>Kalimah pananya ditungtungan ku <b>tanda tanya (?)</b>.</p>
+<h3>D. Unsur kalimah</h3><p><i>Ibu guru ngempelkeun buku.</i></p><ul><li><b>Jejer</b> (subjek) = Ibu guru</li><li><b>Caritaan</b> (predikat) = ngempelkeun</li><li><b>Udagan</b> (objek) = buku</li></ul>`,
+penting:["Kumbah leungeun saméméh dahar, kadaharan kudu ditutupan.","Saha = orang, Di mana = tempat, Iraha = waktu, Ku naon/Naha = sebab, Kumaha = cara/keadaan.","Kalimah pananya → tanda tanya (?).","Jejer = subjek, caritaan = predikat, udagan = objek.","Ibu guru katarajang tipés, dibawakeun bubur lemu. Wandi muriang sanggeus huhujanan."],
+sim:[["Kecap pananya pikeun nanyakeun <b>jalma</b> nyaéta ....",["saha","di mana","iraha"],"Saha = siapa."],
+[dahar+"Saméméh barangdahar, urang kudu ....",["ngumbah leungeun","ulin","saré"],"Kumbah leungeun nepi ka beresih."],
+["Dina kalimah <i>Bani meuli buku gambar.</i> nu jadi <b>jejer</b> nyaéta ....",["Bani","meuli","buku gambar"],"Jejer = nu ngalakukeun (subjek): Bani."]],
 lat:[
-["Kalimah pangajak dalam bahasa Indonesia disebut kalimat ....",["ajakan","perintah","larangan"],"Pangajak = ajakan."],
-["Ieu di handap anu kaasup kalimah pangajak nyaéta ....",["Hayu urang ulin ka buruan!","Ulah ulin di jalan!","Tutupkeun pantona!"],"Ada kata hayu urang, jadi pangajak."],
-["Kecap <b>urang</b> dina kalimah <i>Hayu urang diajar!</i> hartina ....",["kita","saya","kamu"],"urang = kita."],
-["Kecap <b>babarengan</b> hartina ....",["bersama-sama","sendiri-sendiri","cepat-cepat"],"babarengan = bersama-sama."],
-["<i>Hayu urang ngabersihan kelas!</i> Artinya ....",["Ayo kita membersihkan kelas!","Bersihkan kelasmu!","Jangan mengotori kelas!"],"ngabersihan = membersihkan."],
-["<i>Mangga urang tuang heula!</i> Artinya ....",["Mari kita makan dulu!","Jangan makan dulu!","Makanlah sendiri!"],"tuang = makan (lemes), heula = dulu."],
-["Azzam rék ngajak babaturanana solat. Kalimahna nyaéta ....",["Hayu urang solat berjamaah!","Ulah solat!","Solat sorangan!"],"Mengajak shalat bersama memakai hayu urang."],
-["Bahasa Sunda dari <b>bermain</b> nyaéta ....",["ulin","diajar","saré"],"bermain = ulin, belajar = diajar, tidur = saré."],
-["Bahasa Sunda dari <b>belajar</b> nyaéta ....",["diajar","ulin","dahar"],"belajar = diajar."],
-["Bahasa Sunda dari <b>teman</b> nyaéta ....",["babaturan","lanceuk","adi"],"teman = babaturan, kakak = lanceuk, adik = adi."],
-["Bédana kalimah pangajak jeung panitah nyaéta ....",["pangajak ngajak babarengan, panitah nitah batur","sarua waé","pangajak ngalarang"],"Pangajak: kita ikut melakukan bersama. Panitah: menyuruh orang lain."],
-["Diajak ulin ku babaturan, tapi Azzam keur diajar. Jawaban anu sopan nyaéta ....",["Punten, abdi teu tiasa, keur diajar.","Embung!","Indit siah!"],"Menolak ajakan harus sopan: Punten, abdi teu tiasa."],
-["<i>Yu, urang ka perpustakaan!</i> Kecap <b>yu</b> hartina ....",["yuk / ayo","jangan","coba"],"yu = yuk."],
-["Kalimah pangajak pikeun ngajaga lingkungan nyaéta ....",["Hayu urang miceun runtah kana tempatna!","Piceun runtah ka walungan!","Ulah ka sakola!"],"Mengajak membuang sampah pada tempatnya."],
-["<i>Hayu urang melak tatangkalan!</i> Artinya ....",["Ayo kita menanam pepohonan!","Jangan menebang pohon!","Panjatlah pohon!"],"melak = menanam, tatangkalan = pepohonan."],
-I("Lengkapi kalimah pangajak: ... urang diajar babarengan!",["hayu","Hayu"],"Kalimah pangajak diawali hayu."),
-I("Bahasa Indonesia dari <b>ulin</b> adalah ....",["bermain","main"],"ulin = bermain."),
-C("Cocokkan kalimah pangajak jeung hartina!",[["Hayu urang ulin!","Ayo kita bermain!"],["Hayu urang diajar!","Ayo kita belajar!"],["Hayu urang dahar!","Ayo kita makan!"],["Hayu urang saré!","Ayo kita tidur!"]],"Semua memakai hayu urang."),
-C("Cocokkan kalimah jeung jenisna!",[["Hayu urang nyapu!","pangajak"],["Sapuan kelasna!","panitah"],["Yu, urang ka sakola!","pangajak"]],"Hayu/yu = pangajak, menyuruh = panitah."),
-["Tanda baca di tungtung kalimah pangajak nyaéta ....",["tanda seru (!)","tanda tanya (?)","titik dua (:)"],"Kalimah pangajak ditutup tanda seru."]
+["Kecap pananya pikeun nanyakeun <b>tempat</b> nyaéta ....",["di mana","saha","iraha"],"Di mana = di mana."],
+["Kecap pananya pikeun nanyakeun <b>waktu</b> nyaéta ....",["iraha","kumaha","saha"],"Iraha = kapan."],
+["Kecap pananya pikeun nanyakeun <b>cara atawa kaayaan</b> nyaéta ....",["kumaha","di mana","saha"],"Kumaha = bagaimana."],
+["____ nu ngabéjaan yén ibu guru teu damang?",["Saha","Iraha","Di mana"],"Nanyakeun jalma: Saha."],
+["____ biasana dirawatna jalma nu gering téh?",["Di mana","Saha","Iraha"],"Nanyakeun tempat: Di mana."],
+["Kalimah pananya ditungtungan ku tanda ....",["tanya (?)","titik (.)","koma (,)"],"Tanda tanya."],
+["Dina kalimah <i>Maman najong bal.</i> kecap <b>najong</b> disebut ....",["caritaan","jejer","udagan"],"Najong (menendang) = caritaan (predikat)."],
+["Dina kalimah <i>Bu Wati melak kembang.</i> kecap <b>kembang</b> disebut ....",["udagan","jejer","caritaan"],"Kembang = udagan (objek)."],
+["Dina kalimah <i>Pa Ahmad nyetir mobil.</i> jejerna nyaéta ....",["Pa Ahmad","nyetir","mobil"],"Jejer = Pa Ahmad."],
+[dahar+"Kadaharan nu teu ditutupan bisa kaeunteupan ....",["laleur","manuk","ucing"],"Laleur = lalat."],
+[dahar+"Jajan nu kurang beresih bisa ngabalukarkeun ....",["nyeri beuteung","séhat","jangkung"],"Nyeri beuteung = sakit perut."],
+["Kabiasaan nu HADÉ pikeun kaséhatan nyaéta ....",["sasarap saméméh indit ka sakola","jajan naon waé di sisi jalan","huhujanan bari maén bal"],"Sasarap = sarapan."],
+["Kabiasaan nu TEU HADÉ pikeun kaséhatan nyaéta ....",["nginum tina sagelas anu sarua jeung babaturan","ngumbah leungeun saméméh dahar","mandi isuk-isuk jeung pasosoré"],"Sagelas babarengan bisa nepakeun panyakit."],
+[guru+"Ibu guru katarajang panyakit naon?",["tipés","diaré","salésma"],"Ibu guru katarajang tipés."],
+[guru+"Naon nu dibawa waktu ngalayad ka ibu guru?",["bubur lemu","kuéh bolu","bubuahan"],"Mamahna Lia nyieun bubur lemu."],
+[guru+"Kecap <b>ngalayad</b> hartina ....",["menjenguk","mengajar","menggantikan"],"Ngalayad = menjenguk orang sakit."],
+[hujan+"Naha Wandi teu mawa payung?",["tinggaleun di sakola","leungit","ruksak"],"Payungna tinggaleun di sakola."],
+[hujan+"Naha isukna Wandi teu bisa sakola?",["muriang","diaré","salésma"],"Wandi muriang (demam) sanggeus kahujanan."],
+[hujan+"Ulangan naon anu kudu dituturkeun ku Wandi?",["susulan","tambahan","gantian"],"Ulangan susulan."],
+I("Lamun tambarakan dahar, tangtu gampang katarajang nyeri .... (perut)",["beuteung"],"Nyeri beuteung = sakit perut."),
+C("Cocokkeun kecap pananya jeung gunana!",[["Saha","orang"],["Di mana","tempat"],["Iraha","waktu"],["Kumaha","cara atau keadaan"],["Ku naon","sebab"]],"Kecap pananya."),
+C("Cocokkeun kecap jeung hartina!",[["muriang","demam"],["haroshos","suara serak"],["ngalayad","menjenguk"],["sagawayah","sembarangan"],["reureuh","istirahat"]],"Kecap tina bacaan.")
 ]},
-{judul:"Bab 3: Kalimah Panyarék (kalimat larangan)",
-isi:`<h3>A. Naon ari kalimah panyarék?</h3>
-<p><b>Kalimah panyarék</b> nyaéta kalimah anu eusina <b>nyarék</b> atawa <b>ngalarang</b> batur sangkan <b>ulah</b> ngalakukeun hiji pagawéan.</p>
-<p>Dalam bahasa Indonesia: <b>kalimat larangan</b>, yaitu kalimat yang melarang.</p>
-<h3>B. Ciri-cirina</h3>
-<ul><li>Maké kecap <b>ulah</b> (jangan), <b>entong</b> / <b>tong</b> (jangan, loma), <b>montong</b> (tidak usah), atawa <b>teu meunang</b> (tidak boleh).</li><li>Ditungtungan ku <b>tanda seru (!)</b>.</li><li>Kecap anu paling sopan jeung paling sering dipaké: <b>ulah</b>.</li></ul>
-<h3>C. Conto kalimah panyarék</h3>
-<table><tr><th>Basa Sunda</th><th>Artinya</th></tr>
-<tr><td>Ulah miceun runtah sembarangan!</td><td>Jangan membuang sampah sembarangan!</td></tr>
-<tr><td>Ulah gelut jeung babaturan!</td><td>Jangan berkelahi dengan teman!</td></tr>
-<tr><td>Ulah ulin di jalan!</td><td>Jangan bermain di jalan!</td></tr>
-<tr><td>Ulah ngagandeng di kelas!</td><td>Jangan berisik di kelas!</td></tr>
-<tr><td>Entong ceurik!</td><td>Jangan menangis!</td></tr>
-<tr><td>Ulah dahar bari nangtung!</td><td>Jangan makan sambil berdiri!</td></tr>
-<tr><td>Ulah metik kembang di taman!</td><td>Jangan memetik bunga di taman!</td></tr>
-<tr><td>Teu meunang ngaroko di dieu!</td><td>Tidak boleh merokok di sini!</td></tr></table>
-<h3>D. Tilu jenis kalimah (ringkesan)</h3>
-<table><tr><th>Kalimah</th><th>Hartina</th><th>Kecap ciri</th><th>Conto</th></tr>
-<tr><td>Panitah</td><td>perintah</td><td>-keun, -an, mangga, cing, tulung</td><td>Piceun runtahna ka tempat runtah!</td></tr>
-<tr><td>Pangajak</td><td>ajakan</td><td>hayu, hayu urang, yu</td><td>Hayu urang miceun runtah!</td></tr>
-<tr><td>Panyarék</td><td>larangan</td><td>ulah, entong, tong, teu meunang</td><td>Ulah miceun runtah sembarangan!</td></tr></table>
-<p>Cara ingat: <b>ULAH = panyarék</b>, <b>HAYU = pangajak</b>, <b>nitah (-keun) = panitah</b>.</p>
-${KAMUS}`,
-penting:["Kalimah panyarék = kalimat larangan.","Ciri: ulah, entong/tong, montong, teu meunang, tanda seru (!).","Ulah miceun runtah sembarangan! = Jangan membuang sampah sembarangan!","Ulah = panyarék, Hayu = pangajak, -keun = panitah."],
-sim:[["Kalimah panyarék nyaéta kalimah anu eusina ....",["ngalarang","ngajak","nitah"],"Panyarék = melarang."],
-["Kecap anu sok dipaké dina kalimah panyarék nyaéta ....",["ulah","hayu","mangga"],"ulah = jangan."],
-["<i>Ulah ulin di jalan!</i> Artinya ....",["Jangan bermain di jalan!","Ayo bermain di jalan!","Bermainlah di jalan!"],"ulah = jangan, ulin = bermain."]],
+{judul:"Pangajaran 3: Ulah Balangah (lalu lintas, panitah, pangajak, panyarék)",
+isi:`<h3>A. Kasalametan di jalan</h3><ul><li>Lampu lalu lintas: <b>beureum</b> = kandaraan eureun, <b>konéng</b> = ati-ati, <b>héjo</b> = bisa maju.</li><li><b>Zebra cross</b> = tempat meuntas nu aya gurat bodasna. Bisa ogé maké jambatan pameuntasan.</li><li>Leumpang dina <b>trotoar</b>. Saméméh meuntas, pariksa heula kaayaan jalan.</li><li>Di mobil maké <b>sabuk kasalametan</b>. Supir ulah maké telepon waktu nyetir, sarta kudu boga SIM.</li><li>Di tempat ramé kudu <b>waspada</b>, ulah <b>balangah</b> (lengah), ulah nuturkeun jalma nu teu wawuh.</li></ul>
+${indit}
+<h3>B. Kecap anyar</h3>${tab([["balangah","lengah"],["patalimarga","lalu lintas"],["meuntas","menyeberang"],["camejasa","cara meuntas jalan"],["rusuh","tergesa-gesa"],["teger","tenang, yakin"],["papaliwat","berpapasan"],["nyinglar","menghindari"],["tumut","menurut"],["undakan","anak tangga"],["waspada","waspada, hati-hati"],["tuhu","taat"]],["Kecap","Hartina"])}
+<h3>C. Kalimah paréntah, pangajak, jeung panyarék</h3>${tab([["Paréntah (panitah): nitah atawa ménta. <i>Cing pangnyieunkeun cikopi!</i>","Kalimat perintah"],["Pangajak: ngajak babarengan. <i>Urang maca di perpustakaan, yu!</i>","Kalimat ajakan"],["Panyarék: ngalarang. <i>Ulah amis teuing sirop téh!</i>","Kalimat larangan"]],["Rupa kalimah","Hartina"])}<p>Ciri: paréntah sok maké <b>cing, sok, geura, pang-, -keun</b>. Pangajak maké <b>hayu, yu, urang</b>. Panyarék maké <b>ulah, entong</b>. Tilu-tilu na ditungtungan ku <b>tanda panyeluk (!)</b>.</p>
+<h3>D. Nulis "di" jeung "di-"</h3><ul><li><b>di</b> nuduhkeun <b>tempat</b> → ditulis <b>misah</b>: di jalan, di pasar, di perpustakaan, di Bandung.</li><li><b>di-</b> dina kecap gawé → ditulis <b>ngahiji</b>: dibawa, diudag, disampeur, dilayad, diajar.</li></ul>`,
+penting:["Beureum eureun, konéng ati-ati, héjo maju.","Meuntas di zebra cross, leumpang di trotoar. Camejasa = cara meuntas jalan.","Balangah = lengah. Ulah ménta tulung ka nu teu wawuh.","Paréntah (cing, sok, -keun), pangajak (hayu, yu), panyarék (ulah). Tanda (!).","di + tempat = misah (di pasar). di + kecap gawé = ngahiji (dibawa)."],
+sim:[["Lamun lampu lalu lintas <b>beureum</b>, kandaraan kudu ....",["eureun","maju","ngebut"],"Beureum = eureun (berhenti)."],
+["Kalimah <i>Urang maca di perpustakaan, yu!</i> kaasup kalimah ....",["pangajak","paréntah","panyarék"],"Aya kecap urang jeung yu: ngajak."],
+["Tulisan nu merenah: Bu Wati balanja ____.",["di pasar","dipasar","di-pasar"],"Pasar = tempat, jadi di ditulis misah."]],
 lat:[
-["Kalimah panyarék dalam bahasa Indonesia disebut kalimat ....",["larangan","ajakan","perintah"],"Panyarék = larangan."],
-["Ieu di handap anu kaasup kalimah panyarék nyaéta ....",["Ulah gelut jeung babaturan!","Hayu urang diajar!","Mangga linggih!"],"Ada kata ulah, jadi kalimah panyarék."],
-["Kecap <b>ulah</b> hartina ....",["jangan","ayo","tolong"],"ulah = jangan."],
-["Kecap <b>teu meunang</b> hartina ....",["tidak boleh","boleh","harus"],"teu meunang = tidak boleh."],
-["<i>Ulah miceun runtah sembarangan!</i> Artinya ....",["Jangan membuang sampah sembarangan!","Buanglah sampah!","Ayo membuang sampah!"],"miceun = membuang, runtah = sampah."],
-["<i>Entong ceurik!</i> Artinya ....",["Jangan menangis!","Ayo menangis!","Coba menangis!"],"entong = jangan, ceurik = menangis."],
-["<i>Ulah ngagandeng di kelas!</i> Artinya ....",["Jangan berisik di kelas!","Ayo bernyanyi di kelas!","Bersihkan kelas!"],"ngagandeng = berisik."],
-["Aya babaturan anu metik kembang di taman sakola. Kalimah panyarék anu merenah nyaéta ....",["Ulah metik kembang di taman!","Hayu urang metik kembang!","Pék petik kembangna!"],"Melarang = ulah."],
-["Adi ulin di jalan raya. Lanceuk nyarék, saurna ....",["Ulah ulin di jalan, bahaya!","Hayu ulin di jalan!","Sok ulin di jalan!"],"Bermain di jalan itu bahaya, jadi dilarang."],
-["Bahasa Sunda dari <b>berkelahi</b> nyaéta ....",["gelut","ulin","diajar"],"berkelahi = gelut."],
-["Bahasa Sunda dari <b>menangis</b> nyaéta ....",["ceurik","seuri","saré"],"menangis = ceurik, tertawa = seuri."],
-["<i>Ulah dahar bari nangtung!</i> Artinya ....",["Jangan makan sambil berdiri!","Makanlah sambil duduk!","Ayo makan bersama!"],"bari nangtung = sambil berdiri."],
-["Kalimah <i>Hayu urang nyapu!</i> mun dirobah jadi kalimah panyarék jadi ....",["Ulah nyapu!","Sapuan!","Yu nyapu!"],"Kalimah panyarék memakai ulah."],
-["Kalimah anu NGAJAK, lain nyarék, nyaéta ....",["Hayu urang ulin!","Ulah ulin!","Entong ulin!"],"Hayu = mengajak. Ulah dan entong = melarang."],
-I("Lengkapi kalimah panyarék: ... gelut jeung babaturan! (jangan)",["ulah","Ulah","entong","Entong","tong"],"Kalimah panyarék memakai ulah."),
-I("Bahasa Indonesia dari <b>ulah</b> adalah ....",["jangan"],"ulah = jangan."),
-C("Cocokkan kalimah panyarék jeung hartina!",[["Ulah ulin di jalan!","Jangan bermain di jalan!"],["Entong ceurik!","Jangan menangis!"],["Ulah gelut!","Jangan berkelahi!"],["Ulah ngagandeng!","Jangan berisik!"]],"Semua kalimat ini melarang."),
-C("Cocokkan kecap ciri jeung jenis kalimahna!",[["hayu urang","pangajak"],["ulah","panyarék"],["piceun ... !","panitah"]],"Ulah = panyarék, hayu = pangajak, menyuruh = panitah."),
-C("Cocokkan kalimah jeung jenisna!",[["Ulah miceun runtah sembarangan!","panyarék"],["Hayu urang miceun runtah!","pangajak"],["Piceun runtahna ka tempat runtah!","panitah"]],"Tiga kalimat tentang sampah, tiga jenis berbeda."),
-["Tanda baca di tungtung kalimah panyarék nyaéta ....",["tanda seru (!)","tanda tanya (?)","koma (,)"],"Kalimah panyarék ditutup tanda seru."]
+["Lamun lampu lalu lintas <b>konéng</b>, supir kudu ....",["ati-ati","eureun salawasna","ngebut"],"Konéng = ati-ati."],
+["Kandaraan bisa maju deui lamun lampuna ....",["héjo","beureum","konéng"],"Héjo = maju."],
+["Tempat meuntas nu aya gurat bodasna disebut ....",["zebra cross","trotoar","parapatan"],"Zebra cross."],
+["Tempat leumpang di sisi jalan disebut ....",["trotoar","zebra cross","undakan"],"Trotoar."],
+["Jalma nu nyetir kandaraan kudu boga ....",["SIM","KTP murid","tiket"],"Supir kudu boga SIM."],
+["Kecap <b>balangah</b> hartina ....",["lengah","rajin","tenang"],"Balangah = lengah, teu ati-ati."],
+["Kecap <b>meuntas</b> hartina ....",["menyeberang","berlari","berhenti"],"Meuntas = menyeberang."],
+[indit+"Naon hartina <b>camejasa</b>?",["cara meuntas jalan","cara naék sapédah","cara maca rambu"],"Camejasa = cara meuntas jalan supaya aman."],
+[indit+"Saha nu biasa mantuan Bani meuntas?",["tukang parkir nu geus dipikawanoh","jalma nu teu wawuh","Bani sorangan"],"Tukang parkir nu geus dipikawanoh."],
+[indit+"Naha Bani tara ménta tulung ka jalma nu teu wawuh?",["sabab bisa bahaya","sabab isin","sabab teu boga duit"],"Ulah nuturkeun jalma nu teu wawuh."],
+["Kalimah <i>Ulah amis teuing sirop téh!</i> kaasup kalimah ....",["panyarék","pangajak","paréntah"],"Ulah = ngalarang."],
+["Kalimah <i>Cing pangnyieunkeun cikopi!</i> kaasup kalimah ....",["paréntah","pangajak","panyarék"],"Nitah nyieunkeun cikopi."],
+["Kalimah pangajak pikeun <b>ngajak maén bal di lapang</b> nyaéta ....",["Hayu urang maén bal di lapang!","Ulah maén bal di lapang!","Maén bal sorangan!"],"Pangajak maké hayu urang."],
+["Kalimah panyarék pikeun <b>nyarék lulumpatan</b> nyaéta ....",["Ulah lulumpatan!","Hayu urang lulumpatan!","Geura lumpat!"],"Panyarék maké ulah."],
+["Kalimah paréntah pikeun <b>nitah miceun runtah</b> nyaéta ....",["Piceun runtahna ka tempat runtah!","Ulah miceun runtah!","Hayu urang ulin!"],"Paréntah: nitah miceun runtah."],
+["Tanda baca nu biasa dipaké dina kalimah paréntah nyaéta ....",["tanda panyeluk (!)","tanda tanya (?)","tanda koma (,)"],"Tanda panyeluk = tanda seru."],
+["Tulisan nu merenah: Bobi keur maca ____.",["di perpustakaan","diperpustakaan","di-perpustakaan"],"Tempat → misah."],
+["Tulisan nu merenah: Ucing ____ ku anjing.",["diudag","di udag","di-udag"],"Kecap gawé → ngahiji."],
+I("Saméméh ____, merhatikeun jalan heula. (menyeberang)",["meuntas"],"Meuntas = menyeberang."),
+C("Cocokkeun warna lampu jeung hartina!",[["beureum","eureun"],["konéng","ati-ati"],["héjo","maju"]],"Lampu lalu lintas."),
+C("Cocokkeun kalimah jeung rupana!",[["Hayu urang indit ka sakola bareng!","pangajak"],["Tutupkeun pantona!","paréntah"],["Ulah lulumpatan di kelas!","panyarék"],["Yu, urang néang babaturan!","pangajak"]],"Hayu/yu = pangajak, nitah = paréntah, ulah = panyarék."),
+C("Misah atawa ngahiji?",[["di Bandung","misah"],["dibawa","ngahiji"],["di pasar","misah"],["disampeur","ngahiji"]],"Tempat = misah, kecap gawé = ngahiji.")
+]},
+{judul:"Pangajaran 4: Matak Nineung (pangalaman, kanyataan jeung pamanggih)",
+isi:`<h3>A. Pangalaman</h3><p>Aya pangalaman nu <b>pikabungaheun</b> (menyenangkan) jeung nu <b>pikasediheun</b> (menyedihkan). Duanana bisa jadi <b>pieunteungeun</b> (pelajaran). Nyaritakeun pangalaman maké runtuyan <b>saméméh, nalika, jeung sanggeus</b>.</p>
+<p>Wisata bisa nambahan pangalaman, pangaweruh, jeung bahan obrolan. Di tempat wisata urang kudu ngajaga kaberesihan jeung tumut kana aturan.</p>
+${sapedah}<p><b>Pieunteungeun:</b> ulah buru-buru jeung kudu merhatikeun jalan waktu naék sapédah.</p>
+${mini}
+<h3>B. Kecap anyar</h3>${tab([["nineung","terkenang, rindu"],["kasorang","pernah dialami"],["kaguar","teringat kembali"],["pangaweruh","pengetahuan"],["kamashur","terkenal"],["mancanagara","luar negeri"],["dipahing","dilarang"],["pieunteungeun","pelajaran"],["kukutan","peliharaan"],["getén","telaten"],["lingsig","gemuk sehat"],["tigebrus","tercebur"],["kabulusan","basah kuyup"],["tiguling","terguling"]],["Kecap","Hartina"])}
+<h3>C. Kanyataan jeung pamanggih</h3>${tab([["Kanyataan / kaayaan: kajadian nu bisa dipariksa. <i>Maman labuh tina sapédah.</i>","Fakta"],["Pamanggih: panitén atawa rasa hiji jalma. <i>Ucing téh lucu jeung matak nineung.</i>","Pendapat"]],["Rupa informasi","Hartina"])}
+<h3>D. Nulis "di"</h3><p>di imah, di sakola, di kelas (tempat → misah). disangkéh, dianteur (kecap gawé → ngahiji).</p>`,
+penting:["Pangalaman bisa jadi pieunteungeun (pelajaran).","Nineung = terkenang/rindu, kamashur = terkenal, mancanagara = luar negeri, dipahing = dilarang.","Kanyataan (fakta) bisa dipariksa. Pamanggih (pendapat) = rasa jalma.","Maman labuh lantaran buru-buru jeung teu merhatikeun jalan.","Si Mini kapanggih di solokan, diurus ku Néni kalawan getén."],
+sim:[["Kecap <b>nineung</b> hartina ....",["terkenang, rindu","marah","lupa"],"Nineung = terkenang."],
+[sapedah+"Naon nu ngalantarankeun sapédah Maman tiguling?",["ban hareup kagéléng ku batu","bannya kempés","katabrak motor"],"Ban hareup kagéléng ku batu."],
+["<i>Si Mini ucing lucu.</i> Kalimah éta kaasup ....",["pamanggih","kanyataan","paréntah"],"Lucu = rasa jalma, jadi pamanggih."]],
+lat:[
+["Kecap <b>kamashur</b> hartina ....",["terkenal","tersembunyi","terlambat"],"Kamashur = terkenal."],
+["Kecap <b>mancanagara</b> hartina ....",["luar negeri","dalam kota","desa"],"Mancanagara = luar negeri."],
+["Kecap <b>dipahing</b> hartina ....",["dilarang","disuruh","dipuji"],"Dipahing = dilarang."],
+["Kecap <b>pieunteungeun</b> hartina ....",["pelajaran untuk dipertimbangkan","permainan","perjalanan"],"Pieunteungeun = pelajaran."],
+["Miceun runtah ka walungan téh ____.",["dipahing","dipuji","diajar"],"Miceun runtah ka walungan dilarang."],
+["Pangalaman goréng bisa jadi ____.",["pieunteungeun","pangulinan","padumukan"],"Pangalaman goréng jadi pelajaran."],
+["Wisata bisa nambahan pangalaman jeung ....",["pangaweruh","panyakit","pancén"],"Pangaweruh = pengetahuan."],
+[sapedah+"Naha Maman buru-buru balik?",["rék maén bal","lapar","hujan"],"Maman rék maén bal."],
+[sapedah+"Saha nu nungtun sapédah Maman nu ruksak?",["Salman","Bani","Soléh"],"Salman nungtun sapédahna."],
+[sapedah+"Naon palajaran tina carita éta?",["kudu ati-ati jeung merhatikeun jalan","kudu ngebut","ulah diajar sapédah"],"Maman jangji rék leuwih ati-ati."],
+[mini+"Di mana Si Mini kapanggih?",["di sisi solokan","di jalan","di lapangan"],"Di sisi solokan hareupeun imah."],
+[mini+"Kunaon awak Si Mini kabulusan?",["tigebrus kana cai","kahujanan","dimandian"],"Kawasna tigebrus kana cai."],
+[mini+"Kumaha Néni ngurus Si Mini?",["getén","mindeng","loba"],"Getén = telaten."],
+[mini+"Kumaha awak Si Mini sanggeus lila diurus?",["lingsig","badag","jangkung"],"Lingsig = gemuk sehat."],
+[mini+"Naha nu geus wawuh ka Si Mini sok datang deui?",["nineung","iceus","nurut"],"Lantaran nineung hayang ulin jeung Si Mini."],
+["<i>Néni resep ngukut ucing.</i> Kalimah éta kaasup ....",["kanyataan","pamanggih","pangajak"],"Ieu kajadian nu bisa dipariksa: kanyataan."],
+["<i>Ucing lucu matak nineung.</i> Kalimah éta kaasup ....",["pamanggih","kanyataan","panyarék"],"Rasa jalma: pamanggih."],
+["Tulisan nu merenah: Buku Basa Sunda tinggaleun ____.",["di imah","diimah","di-imah"],"Tempat → misah."],
+["Tulisan nu merenah: Keur kelas hiji, manéhna sok ____ ku kolotna.",["dianteur","di anteur","di-anteur"],"Kecap gawé → ngahiji."],
+I("Néni ____ pisan ka Si Mini. (sayang)",["nyaah"],"Nyaah = sayang."),
+C("Kanyataan atawa pamanggih?",[["Maman labuh tina sapédah.","kanyataan"],["Si Mini ucing lucu.","pamanggih"],["Fira disampeur ku indungna.","kanyataan"],["Ucing lucu matak nineung.","pamanggih"]],"Kanyataan bisa dipariksa, pamanggih mangrupa rasa."),
+C("Cocokkeun kecap jeung hartina!",[["kukutan","peliharaan"],["tigebrus","tercebur"],["tiguling","terguling"],["kaguar","teringat kembali"]],"Kecap tina bacaan.")
+]},
+{judul:"Pangajaran 5: Béda tapi Mitra (koma, kecap barang & sipat, aktif-pasif)",
+isi:`<h3>A. Hirup jeung babaturan</h3><p>Manusa butuh batur keur silih tulungan. Sanajan karesep jeung kamampuh béda, urang bisa tetep <b>silih hargaan</b>. Biasakeun <b>sopan, soméah</b> (ramah), jeung <b>hadé haté</b>.</p>
+<h3>B. Tanda koma (,)</h3><p>Tanda koma dipaké pikeun misahkeun unsur runtuyan.</p><p><i>Ani mawa buku, patlot, jeung panghapus.</i></p><p><i>Urang maén bareng Bani, Néni, Maman, jeung Wawan.</i></p>
+<h3>C. Kecap barang jeung kecap sipat</h3><ul><li><b>Kecap barang</b> (kata benda): barang, jalma, sato, tempat. Conto: buku, babaturan, ucing, sakola.</li><li><b>Kecap sipat</b> (kata sifat): ngajelaskeun kaayaan. Conto: bageur, sopan, soméah, gedé.</li></ul><p><i>Babaturan anyar téh bageur jeung soméah.</i> → kecap barang: <b>babaturan</b>; kecap sipat: <b>bageur, soméah</b> (jeung anyar).</p>
+<h3>D. Kalimah aktif jeung pasif</h3><ul><li><b>Aktif</b>: jejer ngalakukeun lampah. <i>Fira nulungan Néni.</i></li><li><b>Pasif</b>: jejer narima lampah, sok maké <b>di-</b> jeung <b>ku</b>. <i>Néni ditulungan ku Fira.</i></li></ul><p><i>Bani mawa buku.</i> → <b>Buku dibawa ku Bani.</b></p>
+<h3>E. Kecap sabalikna (antonim)</h3>${tab([["gedé","leutik"],["jauh","deukeut"],["luhur","handap"],["anyar","heubeul"],["beresih","kotor"],["panjang","pondok"]],["Kecap","Sabalikna"])}`,
+penting:["Koma misahkeun runtuyan: buku, patlot, jeung panghapus.","Kecap barang: buku, ucing, sakola. Kecap sipat: bageur, sopan, gedé.","Aktif: Fira nulungan Néni. Pasif: Néni ditulungan ku Fira.","gedé >< leutik, jauh >< deukeut, luhur >< handap, anyar >< heubeul."],
+sim:[["Sabalikna kecap <b>gedé</b> nyaéta ....",["leutik","luhur","jauh"],"gedé >< leutik."],
+["Kalimah nu tanda komana bener nyaéta ....",["Ani mawa buku, patlot, jeung panghapus.","Ani, mawa buku patlot jeung panghapus.","Ani mawa, buku patlot, jeung panghapus."],"Koma misahkeun barang-barang nu disebutkeun."],
+["Wangun pasif tina <i>Bani mawa buku.</i> nyaéta ....",["Buku dibawa ku Bani.","Bani dibawa ku buku.","Buku mawa Bani."],"Pasif: di- + ku."]],
+lat:[
+["Sabalikna kecap <b>jauh</b> nyaéta ....",["deukeut","luhur","anyar"],"jauh >< deukeut."],
+["Sabalikna kecap <b>luhur</b> nyaéta ....",["handap","leutik","heubeul"],"luhur >< handap."],
+["Sabalikna kecap <b>anyar</b> nyaéta ....",["heubeul","gedé","deukeut"],"anyar >< heubeul (lama)."],
+["Sabalikna kecap <b>beresih</b> nyaéta ....",["kotor","bodas","anyar"],"beresih >< kotor."],
+["Kecap <b>soméah</b> hartina ....",["ramah","pemalu","pemarah"],"Soméah = ramah."],
+["Ieu di handap anu kaasup <b>kecap barang</b> nyaéta ....",["buku","bageur","gedé"],"Buku = barang."],
+["Ieu di handap anu kaasup <b>kecap sipat</b> nyaéta ....",["bageur","ucing","sakola"],"Bageur = baik (sifat)."],
+["Dina kalimah <i>Babaturan anyar téh bageur jeung soméah.</i> kecap barangna nyaéta ....",["babaturan","bageur","soméah"],"Babaturan = jalma, kecap barang."],
+["Kalimah <i>Fira nulungan Néni.</i> kaasup kalimah ....",["aktif","pasif","pananya"],"Fira ngalakukeun lampah: aktif."],
+["Kalimah <i>Néni ditulungan ku Fira.</i> kaasup kalimah ....",["pasif","aktif","paréntah"],"Néni narima lampah: pasif."],
+["Wangun pasif tina <i>Ibu masak sangu.</i> nyaéta ....",["Sangu dimasak ku Ibu.","Ibu dimasak ku sangu.","Sangu masak Ibu."],"Pasif: di- + ku."],
+["Wangun aktif tina <i>Bal ditajong ku Maman.</i> nyaéta ....",["Maman najong bal.","Bal najong Maman.","Maman ditajong bal."],"Aktif: jejer ngalakukeun."],
+["Kalimah nu tanda komana bener nyaéta ....",["Urang maén bareng Bani, Néni, Maman, jeung Wawan.","Urang, maén bareng Bani Néni Maman jeung Wawan.","Urang maén bareng, Bani Néni, Maman jeung Wawan."],"Koma misahkeun ngaran-ngaran."],
+["Tanda koma dipaké pikeun ....",["misahkeun unsur runtuyan","nungtungan kalimah","nanya"],"Koma misahkeun runtuyan."],
+["Lamun babaturan butuh pitulung, urang kudu ....",["mantuan","nyeungseurikeun","ninggalkeun"],"Silih tulungan."],
+["Sanajan karesep urang béda, urang kudu ....",["silih hargaan","silih ejek","pasea"],"Béda tapi mitra: silih hargaan."],
+I("Sabalikna kecap <b>leutik</b> nyaéta ....",["gedé","gede"],"leutik >< gedé."),
+I("Lengkepan kalimah pasif: Néni ____ ku Fira. (tulungan)",["ditulungan"],"di- + tulungan."),
+C("Cocokkeun kecap jeung sabalikna!",[["gedé","leutik"],["jauh","deukeut"],["luhur","handap"],["anyar","heubeul"]],"Kecap sabalikna."),
+C("Kecap barang atawa kecap sipat?",[["ucing","kecap barang"],["sopan","kecap sipat"],["sakola","kecap barang"],["gedé","kecap sipat"]],"Barang = benda, jalma, sato, tempat. Sipat = kaayaan.")
 ]}];
 DATA.sun.ev=[
-["Kalimah anu eusina nitah batur disebut kalimah ....",["panitah","pangajak","panyarék"],"Nitah = menyuruh = panitah."],
-["Kalimah anu eusina ngajak disebut kalimah ....",["pangajak","panyarék","panitah"],"Ngajak = mengajak = pangajak."],
-["Kalimah anu eusina ngalarang disebut kalimah ....",["panyarék","panitah","pangajak"],"Ngalarang = melarang = panyarék."],
-["<i>Tutupkeun pantona!</i> kaasup kalimah ....",["panitah","pangajak","panyarék"],"Menyuruh menutup pintu."],
-["<i>Hayu urang ulin ka buruan!</i> kaasup kalimah ....",["pangajak","panitah","panyarék"],"Ada hayu urang."],
-["<i>Ulah ulin di jalan!</i> kaasup kalimah ....",["panyarék","pangajak","panitah"],"Ada ulah."],
-["Kecap <b>hayu</b> hartina ....",["ayo","jangan","silakan"],"hayu = ayo."],
-["Kecap <b>mangga</b> hartina ....",["silakan","jangan","tolong"],"mangga = silakan."],
-["Kecap <b>entong</b> hartina ....",["jangan","ayo","coba"],"entong = jangan."],
-["Kecap <b>tulung</b> hartina ....",["tolong","terima kasih","maaf"],"tulung = tolong."],
-["<i>Piceun runtahna ka tempat runtah!</i> Artinya ....",["Buang sampahnya ke tempat sampah!","Jangan membuang sampah!","Ayo kita bermain!"],"piceun = buang, runtah = sampah."],
-["<i>Hayu urang diajar babarengan!</i> Artinya ....",["Ayo kita belajar bersama!","Jangan belajar!","Belajarlah sendiri!"],"diajar = belajar, babarengan = bersama."],
-["<i>Ulah gelut jeung babaturan!</i> Artinya ....",["Jangan berkelahi dengan teman!","Ayo bermain dengan teman!","Bantulah teman!"],"gelut = berkelahi, babaturan = teman."],
-["Kalimah panitah anu sopan ka guru nyaéta ....",["Punten Bu, tulung bantosan abdi.","Bu, gancang bantuan!","Ibu, ka dieu!"],"Pakai punten dan tulung."],
-["Bahasa Sunda dari <b>sampah</b> nyaéta ....",["runtah","panto","buku"],"sampah = runtah."],
-["Bahasa Sunda dari <b>belajar</b> nyaéta ....",["diajar","ulin","saré"],"belajar = diajar."],
-["Bahasa Sunda dari <b>pintu</b> nyaéta ....",["panto","jandéla","imah"],"pintu = panto."],
-["Bahasa Sunda dari <b>menangis</b> nyaéta ....",["ceurik","seuri","gelut"],"menangis = ceurik."],
-["Babaturan ngagandeng di kelas. Kalimah anu merenah pikeun nyarék nyaéta ....",["Ulah ngagandeng di kelas!","Hayu urang ngagandeng!","Sok ngagandeng!"],"Melarang pakai ulah."],
-["Azzam ngajak babaturanana ka perpustakaan. Kalimahna nyaéta ....",["Yu, urang ka perpustakaan!","Ulah ka perpustakaan!","Indit ka perpustakaan siah!"],"Mengajak pakai yu atau hayu."],
-["Tanda baca di tungtung kalimah panitah, pangajak, jeung panyarék nyaéta ....",["tanda seru (!)","tanda tanya (?)","titik dua (:)"],"Ketiganya ditutup tanda seru."],
-["Bédana kalimah pangajak jeung panitah nyaéta ....",["pangajak ngajak babarengan, panitah nitah batur","pangajak ngalarang","sarua waé"],"Pangajak: bersama-sama. Panitah: menyuruh orang lain."],
-I("Lengkapi kalimah panyarék: ... miceun runtah sembarangan! (jangan)",["ulah","Ulah","entong","Entong","tong"],"Kalimah panyarék memakai ulah."),
-I("Lengkapi kalimah pangajak: ... urang solat berjamaah! (ayo)",["hayu","Hayu","yu","Yu"],"Kalimah pangajak memakai hayu."),
-I("Bahasa Indonesia dari <b>babaturan</b> adalah ....",["teman","kawan"],"babaturan = teman."),
-C("Cocokkan kalimah jeung jenisna!",[["Mangga linggih!","panitah"],["Hayu urang dahar!","pangajak"],["Entong ceurik!","panyarék"]],"Mangga = panitah sopan, hayu = pangajak, entong = panyarék."),
-C("Cocokkan kecap jeung hartina!",[["ulah","jangan"],["hayu","ayo"],["mangga","silakan"],["cing","coba"]],"Kecap ciri ketiga kalimah."),
-C("Cocokkan basa Sunda jeung hartina!",[["ulin","bermain"],["saré","tidur"],["dahar","makan"],["leungeun","tangan"]],"Kosakata sehari-hari."),
-["<i>Bukakeun jandélana!</i> Artinya ....",["Bukakan jendelanya!","Tutup jendelanya!","Jangan buka jendela!"],"bukakeun = bukakan, jandéla = jendela."],
-["Kalimah anu NGAJAK ngajaga lingkungan nyaéta ....",["Hayu urang miceun runtah kana tempatna!","Ulah ka sakola!","Piceun runtah ka walungan!"],"Mengajak menjaga lingkungan dengan membuang sampah pada tempatnya."]
+["Kecap <b>atoh</b> hartina ....",["senang","marah","takut"],"atoh = gumbira = senang."],
+["Kecap <b>keuheul</b> hartina ....",["kesal","tenang","malu"],"keuheul = kesal."],
+["Rasa nu katitén tina paroman beungeut disebut ....",["pasemon","pamanggih","paguneman"],"Pasemon."],
+[soeh+"Naha Néni ambek ka Déni?",["buku gambarna soéh","Déni ceurik","Déni ulin waé"],"Jilid buku gambarna soéh."],
+[soeh+"Bu Wati ____ buku pikeun ngagantian buku Néni.",["ngagaleuh","ngagambar","nyoéhkeun"],"Ngagaleuh = membeli."],
+["Tulisan nu bener nyaéta ....",["Bani bade ameng ka Jakarta.","bani bade ameng ka jakarta.","Bani bade ameng ka jakarta"],"Ngaran jalma jeung tempat kapital, tungtungna titik."],
+I("Kecap <b>lantaran</b> hartina ....",["karena","sebab"],"Lantaran = karena."),
+["Kecap pananya pikeun nanyakeun <b>waktu</b> nyaéta ....",["iraha","saha","di mana"],"Iraha = kapan."],
+["____ Bani ngalayad ka ibu guru?",["Iraha","Saha","Di mana"],"Nanyakeun waktu: Iraha."],
+["Dina kalimah <i>Néni nyapukeun runtah.</i> jejerna nyaéta ....",["Néni","nyapukeun","runtah"],"Jejer = Néni."],
+[dahar+"Naon nu kudu dipigawé saméméh barangdahar?",["ngumbah leungeun","ulin di buruan","saré"],"Kumbah leungeun nepi ka beresih."],
+[hujan+"Kumaha awak Wandi basa kabulusan?",["ngahodhod","murungkut","ngaringkuk"],"Ngahodhod = menggigil."],
+["Kecap <b>ngalayad</b> hartina ....",["menjenguk","mengajar","menolong"],"Ngalayad = menjenguk."],
+["Lamun lampu lalu lintas <b>héjo</b>, kandaraan bisa ....",["maju","eureun","mundur"],"Héjo = maju."],
+["Tempat meuntas nu aya gurat bodasna disebut ....",["zebra cross","trotoar","jambatan"],"Zebra cross."],
+["Kecap <b>balangah</b> hartina ....",["lengah","rajin","teliti"],"Balangah = lengah."],
+["<i>Hayu urang maén bal di lapang!</i> kaasup kalimah ....",["pangajak","paréntah","panyarék"],"Hayu urang = ngajak."],
+["<i>Ulah lulumpatan di kelas!</i> kaasup kalimah ....",["panyarék","pangajak","paréntah"],"Ulah = ngalarang."],
+["<i>Haneutkeun heula sanguna, nya!</i> kaasup kalimah ....",["paréntah","panyarék","pangajak"],"Nitah ngahaneutkeun sangu."],
+["Tulisan nu merenah: Bani bade ameng ka bumi aki ____.",["di Bandung","dibandung","di bandung"],"Tempat → misah, ngaran tempat kapital."],
+["Kecap <b>mancanagara</b> hartina ....",["luar negeri","pegunungan","pantai"],"Mancanagara = luar negeri."],
+[sapedah+"Naha sapédah Maman tiguling?",["ban hareup kagéléng ku batu","katabrak mobil","rodana leupas"],"Kagéléng ku batu."],
+[mini+"Si Mini téh ucing naon keur Néni?",["kukutan","cocooan","uruseun"],"Kukutan = peliharaan."],
+["<i>Si Mini buluna belang.</i> jeung <i>Ucing téh lucu.</i> Mana nu pamanggih?",["Ucing téh lucu.","Si Mini buluna belang.","duanana kanyataan"],"Lucu = rasa jalma."],
+["Sabalikna kecap <b>anyar</b> nyaéta ....",["heubeul","leutik","handap"],"anyar >< heubeul."],
+["Wangun pasif tina <i>Bani mawa buku.</i> nyaéta ....",["Buku dibawa ku Bani.","Bani dibawa buku.","Buku mawa ku Bani."],"Pasif: di- + ku."],
+I("Sabalikna kecap <b>jauh</b> nyaéta ....",["deukeut"],"jauh >< deukeut."),
+C("Cocokkeun kecap pananya jeung gunana!",[["Saha","orang"],["Di mana","tempat"],["Kumaha","cara atau keadaan"]],"Kecap pananya."),
+C("Cocokkeun kalimah jeung rupana!",[["Cing pangnyieunkeun cikopi!","paréntah"],["Yu, urang ka perpustakaan!","pangajak"],["Ulah amis teuing sirop téh!","panyarék"]],"Tilu rupa kalimah."),
+C("Kanyataan atawa pamanggih?",[["Maman labuh tina sapédah.","kanyataan"],["Ucing lucu matak nineung.","pamanggih"],["Néni resep ngukut ucing.","kanyataan"]],"Kanyataan bisa dipariksa.")
 ];
 }
 }
@@ -3045,7 +3086,7 @@ for(const k in BAB)BAB[k].forEach(b=>{b.isi=b.isi.replace(/<p[^>]*>[\s\S]*?<\/p>
 const navBar=b=>`<div class="nav"><button class="ghost" data-back="${b}">&larr; Kembali</button><button class="ghost" data-home>&#8962; Home</button></div>`;
 let store={};try{store=JSON.parse(localStorage.getItem("kuisSeninAzzam2")||"{}")}catch(e){}
 if(store.v3!==1){store={v3:1,items:store.items||[0,0,0]}}
-store.bab=store.bab||{};store.lat=store.lat||{};store.ev=store.ev||{};store.sek=store.sek||{};store.items=store.items||[0,0,0];
+store.bab=store.bab||{};store.lat=store.lat||{};store.ev=store.ev||{};store.sek=store.sek||{};if(store.sunv!==2){store.bab.sun=0;delete store.lat.sun;delete store.ev.sun;if(store.run&&store.run.cur==="sun")delete store.run;store.sunv=2}store.items=store.items||[0,0,0];
 const babDone=s=>store.bab[s]||0,allBab=s=>babDone(s)>=BAB[s].length;
 const save=()=>{try{localStorage.setItem("kuisSeninAzzam2",JSON.stringify(store))}catch(e){}};
 const latBest=(s,i)=>(store.lat[s]&&store.lat[s][i])||0,evBest=s=>store.ev[s]||0;
